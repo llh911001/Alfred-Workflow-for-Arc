@@ -2,7 +2,6 @@
 
 function run(args) {
   let browser = "Arc";
-  console.log("browser: ", browser);
   if (!Application(browser).running()) {
     return JSON.stringify({
       items: [
@@ -13,36 +12,33 @@ function run(args) {
       ],
     });
   }
-  var excludeLocation = args[0] || "";
+  var [excludeLocation, query] = args || [];
 
   let chrome = Application(browser);
-  let favorite = args[1] ? getDomain(args[1]) : null;
   chrome.includeStandardAdditions = true;
   let tabsMap = {};
   let windowCount = chrome.windows.length;
   // console.log("windownCount: ", windowCount);
   if (excludeLocation == "topApp") {
-    ListTopApps(chrome, tabsMap, false);
+    ListTopApps(chrome, tabsMap, query, false);
   }
   else if (excludeLocation == "") {
-    ListSpaceTabs(chrome, tabsMap, browser, windowCount, excludeLocation, true);
-    ListTopApps(chrome, tabsMap, true);
+    ListSpaceTabs(chrome, tabsMap, browser, windowCount, excludeLocation, query, true);
+    ListTopApps(chrome, tabsMap, query, true);
   }
   else {
-    ListSpaceTabs(chrome, tabsMap, browser, windowCount, excludeLocation, false);
+    ListSpaceTabs(chrome, tabsMap, browser, windowCount, excludeLocation, query, false);
   }
 
   let items = Object.keys(tabsMap).reduce((acc, url) => {
-    if (favorite === null || getDomain(url) === favorite) {
-      acc.push(tabsMap[url]);
-    }
+    acc.push(tabsMap[url]);
     return acc;
   }, []);
 
   return JSON.stringify({ items });
 }
 
-function ListTopApps(chrome, tabsMap, ifshowlocation) {
+function ListTopApps(chrome, tabsMap, query, ifshowlocation) {
   let tabsTitle = chrome.windows[0].tabs.title();
   let tabsUrl = chrome.windows[0].tabs.url();
   let tabsLocation = chrome.windows[0].tabs.location();
@@ -64,20 +60,22 @@ function ListTopApps(chrome, tabsMap, ifshowlocation) {
       match = `${title} ${decodeURIComponent(matchUrl).replace(/[^\w]/g, " ")}`;
       subtitle = `${url}`;
     }
-    tabsMap[url] = {
-      title,
-      url,
-      subtitle: subtitle,
-      windowIndex: 0,
-      tabIndex: t,
-      quicklookurl: url,
-      arg: args,
-      match: match,
-    };
+
+    if (!query || match.toLowerCase().indexOf(query.toLowerCase()) > -1) {
+      tabsMap[url] = {
+        title,
+        url,
+        subtitle: subtitle,
+        windowIndex: 0,
+        tabIndex: t,
+        quicklookurl: url,
+        arg: args,
+      };
+    }
   }
 }
 
-function ListSpaceTabs(chrome, tabsMap, browser, windowCount, excludeLocation, ifshowlocation) {
+function ListSpaceTabs(chrome, tabsMap, browser, windowCount, excludeLocation, query, ifshowlocation) {
   let spaceCount = chrome.windows.spaces.length;
   // console.log("spaceCount: ", spaceCount);
 
@@ -112,24 +110,20 @@ function ListSpaceTabs(chrome, tabsMap, browser, windowCount, excludeLocation, i
             match = `${title} ${decodeURIComponent(matchUrl).replace(/[^\w]/g, " ")} ${spacesTitle}`;
             subtitle = `${spacesTitle}: ${url}`;
           }
-          tabsMap[url] = {
-            title,
-            url,
-            subtitle: subtitle,
-            windowIndex: w,
-            spaceIndex: s,
-            tabIndex: t,
-            quicklookurl: url,
-            arg: args,
-            match: match,
-          };
+          if (!query || match.toLowerCase().indexOf(query.toLowerCase()) > -1) {
+            tabsMap[url] = {
+              title,
+              url,
+              subtitle: subtitle,
+              windowIndex: w,
+              spaceIndex: s,
+              tabIndex: t,
+              quicklookurl: url,
+              arg: args,
+            };
+          }
         }
       }
     }
   }
-}
-
-function getDomain(url) {
-  const result = url.match(/^(?:https?:\/\/)?(?:[^@\n]+@)?([^:\/\n?]+)/im);
-  return result[1] ?? null;
 }

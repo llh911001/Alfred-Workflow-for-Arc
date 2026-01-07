@@ -312,7 +312,7 @@
 			<key>config</key>
 			<dict>
 				<key>alfredfiltersresults</key>
-				<true/>
+				<false/>
 				<key>alfredfiltersresultsmatchmode</key>
 				<integer>2</integer>
 				<key>argumenttreatemptyqueryasnil</key>
@@ -336,7 +336,7 @@
 				<key>runningsubtext</key>
 				<string>Loading tabs...</string>
 				<key>script</key>
-				<string>./list-tabs.js topApp</string>
+				<string>./list-tabs.js topApp "$1"</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 				<key>scriptfile</key>
@@ -380,7 +380,7 @@
 			<key>config</key>
 			<dict>
 				<key>alfredfiltersresults</key>
-				<true/>
+				<false/>
 				<key>alfredfiltersresultsmatchmode</key>
 				<integer>2</integer>
 				<key>argumenttreatemptyqueryasnil</key>
@@ -404,7 +404,7 @@
 				<key>runningsubtext</key>
 				<string>Loading tabs...</string>
 				<key>script</key>
-				<string>./list-tabs.js pinned</string>
+				<string>./list-tabs.js pinned "$1"</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 				<key>scriptfile</key>
@@ -491,7 +491,7 @@
 			<key>config</key>
 			<dict>
 				<key>alfredfiltersresults</key>
-				<true/>
+				<false/>
 				<key>alfredfiltersresultsmatchmode</key>
 				<integer>2</integer>
 				<key>argumenttreatemptyqueryasnil</key>
@@ -515,7 +515,7 @@
 				<key>runningsubtext</key>
 				<string>Loading bookmarks...</string>
 				<key>script</key>
-				<string>./list-tabs.js unpinned</string>
+				<string>./list-tabs.js unpinned "$1"</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 				<key>scriptfile</key>
@@ -571,7 +571,7 @@
 			<key>config</key>
 			<dict>
 				<key>alfredfiltersresults</key>
-				<true/>
+				<false/>
 				<key>alfredfiltersresultsmatchmode</key>
 				<integer>2</integer>
 				<key>argumenttreatemptyqueryasnil</key>
@@ -595,7 +595,7 @@
 				<key>runningsubtext</key>
 				<string>Loading all tabs...</string>
 				<key>script</key>
-				<string>./list-tabs.js</string>
+				<string>./list-tabs.js "" "$1"</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 				<key>scriptfile</key>
@@ -894,7 +894,7 @@ And by Locations (`pinned`, `unpinned`, `topApp`/`Favorites`) in all tabs list
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>
-	<string>1.4.2</string>
+	<string>1.4.3</string>
 	<key>webaddress</key>
 	<string>https://github.com/QIanGua/Alfred-Workflow-for-Arc</string>
 </dict>
